@@ -1,3 +1,4 @@
+
 package com.aquasentinel.coordinator.controller;
 
 import java.util.List;
@@ -59,13 +60,18 @@ public class IssueController {
 
         return issueService.updatePriority(id, priority);
     }
-    
+
+    // Approve or reject a complaint
     @PutMapping("/{id}/review")
     public WaterIssue reviewIssue(
             @PathVariable Long id,
-            @RequestParam String decision) {
+            @RequestParam String decision,
+            @RequestParam Long coordinatorId) {
 
-        return issueService.reviewIssue(id, decision);
+        return issueService.reviewIssue(
+                id,
+                decision,
+                coordinatorId
+        );
     }
-    
 }
